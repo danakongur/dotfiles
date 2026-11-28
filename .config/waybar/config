@@ -125,7 +125,7 @@
 			//"alsa_output.usb-SteelSeries_SteelSeries_Arctis_5_00000000-00.analog-chat": "",
 			//"default": ["\uf026", "\uf027", "\uf028"]
 		},
-		"on-click": "echo pee",//"pactl set-sink-mute @DEFAULT_SINK@ toggle",
+		"on-click": "pavucontrol",//"pactl set-sink-mute @DEFAULT_SINK@ toggle",
 		"on-click-right": "alacritty -e alsamixer"
 	},
 
