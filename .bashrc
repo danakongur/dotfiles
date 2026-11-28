@@ -95,7 +95,7 @@ alias df='df -h'                          # human-readable sizes
 #alias free='free -m'                      # show sizes in MB
 #alias np='nano -w PKGBUILD'
 #alias more=less
-alias lsl="ls -Alsh"
+alias lsl="ls -alsh"
 alias update="sudo pacman -Syu --noconfirm"
 alias fanson="~/fanson"
 alias fansoff="~/fansoff"
@@ -112,11 +112,24 @@ alias serverino="ssh 192.168.2.169"
 alias orion="ssh 49.13.125.196"
 alias dotf='/usr/bin/git --git-dir=$HOME/.dotfiles --work-tree=$HOME'
 
+alias idf='source $HOME/.espressif/tools/activate_idf_v6.1.sh; source source .espressif/v6.1/esp-idf/export.sh'
+
 alias simsmods="cd /home/danakongur/.local/share/Steam/steamapps/compatdata/1222670/pfx/drive_c/users/steamuser/Documents/'Electronic Arts'/'The Sims 4'/"
+
+
+# to mount takkasími
+alias takkasimi="sudo mount -o uid=1000,gid=1000,utf8 /dev/sda1 /mnt/takkasimi"
+
+#export BROWSER=firefox-bin
 
 export GIT_EDITOR=vim
 
 export CLASSPATH=$CLASSPATH:/home/danakongur/Documents/HR/reiknirit/algs4.jar
+export GPG_TTY=$(tty)
+
+###export PATH="$PATH:/home/danakongur/Downloads/xtensa/esp-clang/bin"
+
+export SUDO_EDITOR=nvim
 
 function comp(){
 	echo "compiling $1"

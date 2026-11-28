@@ -172,6 +172,13 @@ do
   -- See `:help 'confirm'`
   vim.o.confirm = true
 
+
+
+  -- My options
+  --
+  vim.o.tabstop = 4
+  vim.o.shiftwidth = 4
+
   -- [[ Basic Keymaps ]]
   --  See `:help vim.keymap.set()`
 
@@ -214,10 +221,10 @@ do
   vim.keymap.set('t', '<Esc><Esc>', '<C-\\><C-n>', { desc = 'Exit terminal mode' })
 
   -- TIP: Disable arrow keys in normal mode
-  -- vim.keymap.set('n', '<left>', '<cmd>echo "Use h to move!!"<CR>')
-  -- vim.keymap.set('n', '<right>', '<cmd>echo "Use l to move!!"<CR>')
-  -- vim.keymap.set('n', '<up>', '<cmd>echo "Use k to move!!"<CR>')
-  -- vim.keymap.set('n', '<down>', '<cmd>echo "Use j to move!!"<CR>')
+  vim.keymap.set('n', '<left>', '<cmd>echo "Use h to move!!"<CR>')
+  vim.keymap.set('n', '<right>', '<cmd>echo "Use l to move!!"<CR>')
+  vim.keymap.set('n', '<up>', '<cmd>echo "Use k to move!!"<CR>')
+  vim.keymap.set('n', '<down>', '<cmd>echo "Use j to move!!"<CR>')
 
   -- Keybinds to make split navigation easier.
   --  Use CTRL+<hjkl> to switch between windows
@@ -245,6 +252,17 @@ do
     group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
     callback = function() vim.hl.on_yank() end,
   })
+
+
+  -- My own keybinds
+  vim.keymap.set("n", "n", "j", {})
+  vim.keymap.set("n", "e", "k", {})
+  vim.keymap.set("n", "i", "l", {})
+
+  vim.keymap.set("n", "u", "i", {})
+  vim.keymap.set("n", "l", "u", {})
+  vim.keymap.set("n", "k", "n", {})
+
 end
 
 -- ============================================================
@@ -441,6 +459,9 @@ do
 
   -- ... and there is more!
   --  Check out: https://github.com/nvim-mini/mini.nvim
+  --
+  require('mini.pairs').setup {}
+  
 end
 
 -- ============================================================
@@ -576,6 +597,7 @@ do
 
   -- Shortcut for searching your Neovim configuration files
   vim.keymap.set('n', '<leader>sn', function() builtin.find_files { cwd = vim.fn.stdpath 'config' } end, { desc = '[S]earch [N]eovim files' })
+
 end
 
 -- ============================================================
@@ -686,7 +708,11 @@ do
   --  See `:help lsp-config` for information about keys and how to configure
   ---@type table<string, vim.lsp.Config>
   local servers = {
-    clangd = {},
+    clangd = {
+      -- clangd for esp-idf
+      cmd = {"/home/danakongur/.espressif/tools/esp-clangd/esp-21.1.3_20260408/esp-clangd/bin/clangd", "--background-index"}
+      -- "--query-driver=/home/danakongur/.espressif/tools/xtensa-esp-elf/esp-15.2.0_20251204/xtensa-esp-elf/bin/*"
+    },
     gopls = {},
     pyright = {},
     rust_analyzer = {},
@@ -764,6 +790,41 @@ do
     'clangd'
   })
 
+
+  -- html thingy
+  vim.pack.add{ gh "jezda1337/nvim-html-css"}
+  require("html-css").setup {
+        enable_on = { "html" },
+        -- if you want custom opt for handlers
+        handlers = {
+          definition = {
+            bind = "gd"
+          },
+          hover = {
+            bind = "K",
+            wrap = true,
+            border = "none",
+            position = "cursor",
+          },
+        },
+        documentation = {
+            auto_show = true,
+        },
+        peek = {
+            enabled = true,
+            border = "rounded",
+            position = "center",
+            width = 0.5,
+            height = 0.5,
+            focus = true,
+            style = "minimal",
+        },
+        style_sheets = {
+            "https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css",
+            "https://cdnjs.cloudflare.com/ajax/libs/bulma/1.0.3/css/bulma.min.css",
+        },
+    }
+
   require('mason-tool-installer').setup { ensure_installed = ensure_installed }
 
   for name, server in pairs(servers) do
@@ -834,6 +895,23 @@ do
   -- vim.pack.add { gh 'rafamadriz/friendly-snippets' }
   -- require('luasnip.loaders.from_vscode').lazy_load()
 
+  vim.pack.add { gh 'windwp/nvim-ts-autotag' }
+  require('nvim-ts-autotag').setup({
+  opts = {
+    -- Defaults
+    enable_close = true, -- Auto close tags
+    enable_rename = true, -- Auto rename pairs of tags
+    enable_close_on_slash = false -- Auto close on trailing </
+  },
+  -- Also override individual filetype configs, these take priority.
+  -- Empty by default, useful if one of the "opts" global settings
+  -- doesn't work well in a specific filetype
+  --per_filetype = {
+   -- ["html"] = {
+    --  enable_close = false
+    --}
+ -- }
+})
   -- [[ Autocomplete Engine ]]
   vim.pack.add { { src = gh 'saghen/blink.cmp', version = vim.version.range '1.*' } }
   require('blink.cmp').setup {
@@ -864,6 +942,7 @@ do
       -- For more advanced Luasnip keymaps (e.g. selecting choice nodes, expansion) see:
       --    https://github.com/L3MON4D3/LuaSnip?tab=readme-ov-file#keymaps
     },
+
 
     appearance = {
       -- 'mono' (default) for 'Nerd Font Mono' or 'normal' for 'Nerd Font'
@@ -917,7 +996,7 @@ do
   vim.pack.add { { src = gh 'nvim-treesitter/nvim-treesitter', version = 'main' } }
 
   -- Ensure basic parsers are installed
-  local parsers = { 'bash', 'c', 'diff', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'vim', 'vimdoc' }
+  local parsers = { 'bash', 'c', 'diff', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'vim', 'vimdoc', 'css', 'cpp' }
   require('nvim-treesitter').install(parsers)
 
   ---@param buf integer

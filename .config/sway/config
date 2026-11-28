@@ -48,8 +48,14 @@ output HDMI-A-2 resolution 1920x1080 position 1920 0
 # resumed. It will also lock your screen before your computer goes to sleep.
 # autostart things
 exec gentoo-pipewire-launcher
+exec pipewire
+exec wireplumber
 exec dunst
 exec --no-startup-id /usr/lib/polkit-kde-authentication-agent-1
+exec blueman-applet
+exec nm-applet
+exec /usr/libexec/polkit-gnome-authentication-agent-1 &
+exec wl-paste --watch cliphist store
 
 
 ### Input configuration
@@ -59,6 +65,7 @@ exec --no-startup-id /usr/lib/polkit-kde-authentication-agent-1
    input "2:7:SynPS/2_Synaptics_TouchPad" {
        dwt enabled
        tap enabled
+       drag_lock disabled
        natural_scroll disabled
        middle_emulation enabled
 }
@@ -249,8 +256,8 @@ bindsym --to-code $mod+r mode "resize"
     bindsym --locked XF86MACRO2 exec pactl set-sink-volume \@DEFAULT_SINK@ -$audiojump%
     bindsym --locked XF86MACRO1 exec pactl set-sink-volume \@DEFAULT_SINK@ +$audiojump%
     # Special keys to adjust brightness via brightnessctl
-    bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
-    bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
+    bindsym --locked XF86MonBrightnessDown exec brightnessctl set 1%-
+    bindsym --locked XF86MonBrightnessUp exec brightnessctl set 1%+
     # Special key to take a screenshot with grim
     bindsym Print exec screenshot
 	# was thinking about making a save to file shortcut bindsym Shift+Print exec 
