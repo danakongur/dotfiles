@@ -23,7 +23,7 @@ set $menu fuzzel
 #
 # Default wallpaper (more resolutions are available in /usr/share/backgrounds/sway/)
 #output * bg /usr/share/backgrounds/sway/Sway_Wallpaper_Blue_1920x1080.png fill
-output * bg /home/danakongur/downloads/bingus-wallpaper.jpg fill
+output * bg /home/danakongur/Downloads/spaceman.jpg fill
 #output * bg /home/danakongur/pictures/white.jpg fill
 #
 # Example configuration:
@@ -46,8 +46,14 @@ output * bg /home/danakongur/downloads/bingus-wallpaper.jpg fill
 # resumed. It will also lock your screen before your computer goes to sleep.
 # autostart things
 exec gentoo-pipewire-launcher
+exec pipewire
+exec wireplumber
 exec dunst
-
+exec blueman-applet
+exec nm-applet
+exec /usr/libexec/polkit-gnome-authentication-agent-1 &
+exec Telegram && sway '[app_id="org.telegram.desktop"]' move container to workspace 9
+exec wl-paste --watch cliphist store
 
 
 ### Input configuration
@@ -57,6 +63,7 @@ exec dunst
    input "2:7:SynPS/2_Synaptics_TouchPad" {
        dwt enabled
        tap enabled
+       drag_lock disabled
        natural_scroll disabled
        middle_emulation enabled
 }
@@ -242,8 +249,8 @@ bindsym --to-code $mod+r mode "resize"
     bindsym --locked XF86MACRO2 exec pactl set-sink-volume \@DEFAULT_SINK@ -$audiojump%
     bindsym --locked XF86MACRO1 exec pactl set-sink-volume \@DEFAULT_SINK@ +$audiojump%
     # Special keys to adjust brightness via brightnessctl
-    bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
-    bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
+    bindsym --locked XF86MonBrightnessDown exec brightnessctl set 1%-
+    bindsym --locked XF86MonBrightnessUp exec brightnessctl set 1%+
     # Special key to take a screenshot with grim
     bindsym Print exec screenshot
 	# was thinking about making a save to file shortcut bindsym Shift+Print exec 
